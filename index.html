@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Duck Jump - Endless Runner</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+        
+        <!-- UI Overlays -->
+        <div id="ui-layer">
+            <!-- Start Screen -->
+            <div id="start-screen" class="screen">
+                <h1 class="game-title">DUCK JUMP</h1>
+                <p class="subtitle">Help the duck avoid obstacles!</p>
+                <button id="play-button" class="btn">PLAY</button>
+                <div class="controls-info">
+                    <p>Press SPACE or CLICK to jump</p>
+                </div>
+            </div>
+
+            <!-- HUD -->
+            <div id="hud" class="hidden">
+                <div class="score-container">
+                    <span id="score-label">SCORE: </span>
+                    <span id="current-score">0</span>
+                </div>
+                <div class="high-score-container">
+                    <span id="high-score-label">BEST: </span>
+                    <span id="high-score">0</span>
+                </div>
+            </div>
+
+            <!-- Game Over Screen -->
+            <div id="game-over-screen" class="screen hidden">
+                <h2 class="game-over-title">GAME OVER</h2>
+                <div class="final-score">
+                    <p>SCORE: <span id="final-score-val">0</span></p>
+                    <p>BEST: <span id="final-best-val">0</span></p>
+                </div>
+                <button id="restart-button" class="btn">RESTART</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="src/game.js"></script>
+</body>
+</html>
