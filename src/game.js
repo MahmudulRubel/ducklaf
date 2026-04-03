@@ -33,6 +33,8 @@ class Game {
         this.shakeTime = 0;
         this.shakeIntensity = 0;
         
+        this.canRestart = false;
+        
         this.init();
         this.resize();
     }
@@ -83,17 +85,23 @@ class Game {
             }
         });
         
-        // Use document-level touch events to prevent default scrolling
-        document.addEventListener('touchstart', (e) => {
-            if (e.target.tagName !== 'BUTTON') {
-                e.preventDefault();
-                this.handleAction();
-            }
-        }, { passive: false });
-
-        this.canvas.addEventListener('mousedown', (e) => {
+        // Use a flag to prevent multiple inputs in one action
+        let inputActive = false;
+        const handleInput = (e) => {
+            if (inputActive) return;
+            if (e.target.tagName === 'BUTTON' || e.target.tagName === 'INPUT') return;
+            
+            if (e.type === 'touchstart') e.preventDefault();
+            
+            inputActive = true;
             this.handleAction();
-        });
+            
+            // Short cooldown for repeated inputs
+            setTimeout(() => inputActive = false, 100);
+        };
+
+        document.addEventListener('touchstart', handleInput, { passive: false });
+        this.canvas.addEventListener('mousedown', handleInput);
     }
 
     handleAction() {
@@ -102,7 +110,7 @@ class Game {
         } else if (this.gameState === 'PLAYING') {
             if (this.duck.isGrounded) this.sounds.playJump();
             this.duck.jump();
-        } else if (this.gameState === 'GAMEOVER') {
+        } else if (this.gameState === 'GAMEOVER' && this.canRestart) {
             this.restart();
         }
     }
@@ -120,6 +128,8 @@ class Game {
 
     gameOver() {
         this.gameState = 'GAMEOVER';
+        this.canRestart = false;
+        
         const finalScore = Math.floor(this.score);
         
         if (this.score > this.highScore) {
@@ -137,6 +147,11 @@ class Game {
         } else {
             this.ui.showGameOver(finalScore, this.highScore);
         }
+
+        // Add a delay before allowing restart
+        setTimeout(() => {
+            this.canRestart = true;
+        }, 500);
     }
 
     restart() {

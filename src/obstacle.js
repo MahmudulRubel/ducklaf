@@ -92,12 +92,16 @@ export class ObstacleManager {
             this.timer = 0;
         }
 
-        this.obstacles.forEach((obstacle, index) => {
+        // Update all obstacles
+        for (let i = this.obstacles.length - 1; i >= 0; i--) {
+            const obstacle = this.obstacles[i];
             obstacle.update(deltaTime);
-            if (obstacle.x + obstacle.width < 0) {
-                this.obstacles.splice(index, 1);
+            
+            // Remove if off screen
+            if (obstacle.x + obstacle.width < -100) {
+                this.obstacles.splice(i, 1);
             }
-        });
+        }
     }
 
     spawn() {
