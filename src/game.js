@@ -16,6 +16,10 @@ class Game {
         this.canvas.width = this.width;
         this.canvas.height = this.height;
         
+        this.baseWidth = 800;
+        this.baseHeight = 450;
+        this.scale = 1;
+        
         this.lastTime = 0;
         this.gameState = 'START'; // START, PLAYING, GAMEOVER
         this.score = 0;
@@ -29,6 +33,27 @@ class Game {
         this.shakeIntensity = 0;
         
         this.init();
+        this.resize();
+    }
+
+    resize() {
+        const container = document.getElementById('game-container');
+        const windowWidth = window.innerWidth;
+        const windowHeight = window.innerHeight;
+        
+        // Calculate max possible width/height within aspect ratio
+        let newWidth = windowWidth;
+        let newHeight = windowWidth * (this.baseHeight / this.baseWidth);
+        
+        if (newHeight > windowHeight) {
+            newHeight = windowHeight;
+            newWidth = windowHeight * (this.baseWidth / this.baseHeight);
+        }
+        
+        container.style.width = `${newWidth}px`;
+        container.style.height = `${newHeight}px`;
+        
+        this.scale = newWidth / this.baseWidth;
     }
 
     shake(intensity, duration) {
@@ -45,6 +70,7 @@ class Game {
         this.sounds = new SoundManager();
         
         this.addEventListeners();
+        window.addEventListener('resize', () => this.resize());
         requestAnimationFrame(this.gameLoop.bind(this));
     }
 
@@ -55,14 +81,17 @@ class Game {
             }
         });
         
-        this.canvas.addEventListener('mousedown', () => {
+        // Use document-level touch events to prevent default scrolling
+        document.addEventListener('touchstart', (e) => {
+            if (e.target.tagName !== 'BUTTON') {
+                e.preventDefault();
+                this.handleAction();
+            }
+        }, { passive: false });
+
+        this.canvas.addEventListener('mousedown', (e) => {
             this.handleAction();
         });
-
-        this.canvas.addEventListener('touchstart', (e) => {
-            e.preventDefault();
-            this.handleAction();
-        }, { passive: false });
     }
 
     handleAction() {
