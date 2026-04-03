@@ -4,6 +4,7 @@ import { Background } from './background.js';
 import { UI } from './ui.js';
 import { ParticleSystem } from './particles.js';
 import { SoundManager } from './sound.js';
+import { Leaderboard } from './leaderboard.js';
 
 class Game {
     constructor() {
@@ -68,6 +69,7 @@ class Game {
         this.particles = new ParticleSystem(this);
         this.ui = new UI(this);
         this.sounds = new SoundManager();
+        this.leaderboard = new Leaderboard();
         
         this.addEventListeners();
         window.addEventListener('resize', () => this.resize());
@@ -118,14 +120,23 @@ class Game {
 
     gameOver() {
         this.gameState = 'GAMEOVER';
+        const finalScore = Math.floor(this.score);
+        
         if (this.score > this.highScore) {
-            this.highScore = Math.floor(this.score);
+            this.highScore = finalScore;
             localStorage.setItem('duckJumpHighScore', this.highScore);
         }
-        this.ui.showGameOver(Math.floor(this.score), this.highScore);
+
         this.particles.createExplosion(this.duck.x + this.duck.width/2, this.duck.y + this.duck.height/2);
         this.shake(10, 500);
         this.sounds.playHit();
+
+        // Check for leaderboard
+        if (this.leaderboard.isHighScore(finalScore) && finalScore > 0) {
+            this.ui.showNameEntry();
+        } else {
+            this.ui.showGameOver(finalScore, this.highScore);
+        }
     }
 
     restart() {
