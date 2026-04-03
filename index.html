@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700&display=swap" rel="stylesheet">
+    <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
     <div id="game-container">
@@ -45,6 +46,24 @@
                     <p>BEST: <span id="final-best-val">0</span></p>
                 </div>
                 <button id="restart-button" class="btn">RESTART</button>
+                <button id="show-leaderboard-btn" class="btn-secondary">LEADERBOARD</button>
+            </div>
+
+            <!-- Leaderboard Screen -->
+            <div id="leaderboard-screen" class="screen hidden">
+                <h2 class="leaderboard-title">TOP DUCKS</h2>
+                <div id="leaderboard-list">
+                    <!-- Scores will be injected here -->
+                </div>
+                <button id="back-to-menu-btn" class="btn">BACK</button>
+            </div>
+
+            <!-- Name Entry Overlay -->
+            <div id="name-entry-screen" class="screen hidden">
+                <h2 class="game-over-title">NEW HIGH SCORE!</h2>
+                <p class="subtitle">Enter your name:</p>
+                <input type="text" id="player-name-input" maxlength="10" placeholder="DUCKY">
+                <button id="submit-score-btn" class="btn">SUBMIT</button>
             </div>
         </div>
     </div>

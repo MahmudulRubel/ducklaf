@@ -111,6 +111,65 @@ body, html {
     background-color: #ffe066;
 }
 
+.btn-secondary {
+    margin-top: 1rem;
+    padding: 0.5rem 2rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    background-color: #eee;
+    border: none;
+    border-radius: 50px;
+    color: var(--text-color);
+    cursor: pointer;
+    box-shadow: 0 4px 0px #ccc;
+    transition: transform 0.1s, box-shadow 0.1s;
+    font-family: inherit;
+}
+
+.btn-secondary:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0px #ccc;
+}
+
+#leaderboard-list {
+    width: 80%;
+    max-width: 300px;
+    margin-bottom: 2rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 10px;
+}
+
+.leaderboard-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.leaderboard-item:last-child {
+    border-bottom: none;
+}
+
+.leaderboard-title {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+#player-name-input {
+    padding: 1rem;
+    font-size: 1.5rem;
+    border-radius: 10px;
+    border: 4px solid var(--primary-color);
+    margin-bottom: 1rem;
+    text-align: center;
+    width: 200px;
+    font-family: inherit;
+    background: white;
+}
+
 #hud {
     position: absolute;
     top: 20px;

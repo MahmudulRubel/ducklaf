@@ -2,7 +2,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const PORT = 8080;
+const PORT = 8081;
 
 const MIME_TYPES = {
     '.html': 'text/html',
@@ -23,7 +23,9 @@ const MIME_TYPES = {
 };
 
 const server = http.createServer((req, res) => {
-    let filePath = '.' + req.url;
+    // Strip query parameters
+    let url = req.url.split('?')[0];
+    let filePath = '.' + url;
     if (filePath === './') {
         filePath = './index.html';
     }
@@ -35,7 +37,7 @@ const server = http.createServer((req, res) => {
         if (error) {
             if (error.code === 'ENOENT') {
                 res.writeHead(404);
-                res.end('File not found');
+                res.end('File not found: ' + filePath);
             } else {
                 res.writeHead(500);
                 res.end('Server error: ' + error.code);
@@ -47,6 +49,6 @@ const server = http.createServer((req, res) => {
     });
 });
 
-server.listen(PORT, '127.0.0.1', () => {
-    console.log(`Server running at http://127.0.0.1:${PORT}/`);
+server.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server running at http://localhost:${PORT}/`);
 });
